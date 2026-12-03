@@ -13,6 +13,18 @@ There are two explicit modes:
 The public sample never asks for an access token. Reloading or resetting restores its seed records.
 Seed states do not invent past audit events; events appear only for actions performed in the sample.
 
+## Try the hosted sample
+
+As Operator, choose **Import sample batch** to insert two built-in fictional drafts. The imported
+`import-002` is flagged as an exception: the simulated source lists 45.00 rather than 40.00. Correct
+the amount and mark it Valid, provide a reason, and submit. Switch to Independent reviewer, reopen the
+record, provide a review reason and approve. Only then does the record add 45.00 to the approved report
+total (210.25 → 255.25 from a fresh sample). The audit history captures the import, correction,
+submission and approval, including before/after snapshots.
+
+The sample never accepts uploads or credentials and does not contact an API. Reload or choose
+**Reset sample** to remove the imported records and audit events.
+
 ## Run locally
 
 Start and migrate the API using [its setup guide](../backend/README.md). Create an operator token
@@ -47,7 +59,7 @@ backend hosting and production provider sign-in are not configured by this proje
 - `http.ts` validates API responses and maps failures to useful errors.
 - `fixture.ts` provides the browser-only sample using the same client interface.
 
-The 16 tests cover the workflow model and HTTP boundary, including stale versions, self-approval
+Tests cover the workflow model and HTTP boundary, including stale versions, self-approval
 prevention, pagination, invalid data, credential handling, malformed responses and server/network
 errors. They complement the backend's PostgreSQL integration tests; they are not a claim of
 production browser coverage.

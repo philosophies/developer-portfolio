@@ -115,3 +115,63 @@ test('display claims are optional and do not provide token verification', () => 
     role: 'operator',
   });
 });
+test('import a flagged draft, correct it, approve separately and reconcile the report', async () => {
+  const { owner, reviewer } = people();
+  const initialTotal = (await owner.reports()).reduce((sum, row) => sum + row.total, 0);
+  assert.equal(initialTotal, 210.25);
+  let record = await owner.importSampleBatch();
+  assert.equal((await owner.list()).items.length, 5);
+  assert.equal(
+    (await owner.list()).items.find((row) => row.externalId === 'import-001')?.status,
+    'valid',
+  );
+  assert.equal(record.externalId, 'import-002');
+  assert.equal(record.status, 'exception');
+  assert.equal(record.workflowState, 'draft');
+  assert.equal(
+    (await owner.reports()).find((r) => r.department === 'Operations'),
+    undefined,
+  );
+  record = await owner.correct(
+    record,
+    { ...record, amount: 45, status: 'valid' },
+    'Reconciled to fictional source note',
+  );
+  record = await owner.submit(record);
+  assert.equal(
+    (await owner.reports()).find((r) => r.department === 'Operations'),
+    undefined,
+  );
+  record = await reviewer.review(record, true, 'Verified fictional source note');
+  assert.equal(record.workflowState, 'approved');
+  assert.deepEqual(
+    (await owner.reports()).find((r) => r.department === 'Operations'),
+    { department: 'Operations', records: 1, total: 45, exceptions: 0 },
+  );
+  assert.equal(
+    (await owner.reports()).reduce((sum, row) => sum + row.total, 0),
+    255.25,
+  );
+  const history = await reviewer.history(record.id);
+  assert.deepEqual(
+    history.map((e) => e.action),
+    ['import', 'correct', 'submit', 'approve'],
+  );
+  assert.equal(JSON.parse(history[1].before!).amount, 40);
+  assert.equal(JSON.parse(history[1].after).amount, 45);
+  assert.equal(history[3].actorId, 'demo-reviewer');
+  owner.reset();
+  assert.equal((await owner.list()).items.length, 3);
+  assert.equal((await owner.importSampleBatch()).externalId, 'import-002');
+});
+test('sample import is operator-only and does not partially apply when an ID is in use', async () => {
+  const { owner, reviewer } = people();
+  await assert.rejects(reviewer.importSampleBatch(), { status: 403 });
+  await owner.create({ ...input, externalId: 'import-002' });
+  await assert.rejects(owner.importSampleBatch(), { status: 409 });
+  assert.equal((await owner.list()).items.length, 4);
+  assert.equal(
+    (await owner.list()).items.some((r) => r.externalId === 'import-001'),
+    false,
+  );
+});

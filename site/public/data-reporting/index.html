@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Cody Jones's SQL Server performance evidence, Microsoft 365 access reporting, and data and reporting résumé."
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Data &amp; Reporting | Cody Jones</title>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/project.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main" class="case-study">
+      <div class="masthead">
+        <a href="/">← Cody Jones / Portfolio</a><span>DATA &amp; REPORTING</span>
+      </div>
+      <p class="eyebrow case-label">SQL / DATA QUALITY / ACCESS REVIEW</p>
+      <h1>Data &amp; Reporting</h1>
+      <p class="intro">
+        My background spans SQL reporting, data validation, and Microsoft 365 administration. I
+        focus on reports that show where the numbers came from, what qualifies for inclusion, and
+        which exceptions still need review.
+      </p>
+      <div class="actions">
+        <a class="button" href="/downloads/Cody-Jones-Reporting-Resume.pdf"
+          >Data and reporting résumé (PDF)</a
+        >
+        <a href="/software-engineering/">Software Engineering →</a>
+      </div>
+
+      <h2>SQL Server: 1,860 → 4 logical reads</h2>
+      <p>
+        On a 100,000-row synthetic fixture, a covering index changed a clustered index scan to an
+        index seek. The same aggregation returned identical totals before and after. I published the
+        actual execution plans and I/O output so the result can be checked. This was one local
+        Developer Edition test, not a production benchmark.
+      </p>
+      <div class="actions">
+        <a href="/projects/sql-server/">Read the SQL Server case study →</a>
+        <a href="https://github.com/philosophies/developer-portfolio/tree/main/sql-server/evidence"
+          >See execution plans and I/O ↗</a
+        >
+      </div>
+
+      <div class="case-grid">
+        <section>
+          <h2>Microsoft 365 access review</h2>
+          <p>
+            A report-only PowerShell tool flags disabled accounts that retain licenses, inactivity,
+            and missing sign-in evidence. The public sample uses synthetic fixtures and proposes
+            findings for human review; it does not change access or use a live tenant.
+          </p>
+          <a href="/projects/access-review/">Read the sample access-review report →</a>
+        </section>
+        <section>
+          <h2>From corrections to report totals</h2>
+          <p>
+            The browser-based Reporting Workbench makes the approval rule visible: only approved
+            records count toward totals. A correction returns a record to draft for another review and
+            leaves an audit trail.
+          </p>
+          <a href="/demos/reporting/">Try the synthetic Reporting Workbench ↗</a>
+        </section>
+      </div>
+      <footer>
+        <a href="/">Return to portfolio</a><a href="mailto:jones.cody@live.com">Email Cody</a>
+      </footer>
+    </main>
+  </body>
+</html>
