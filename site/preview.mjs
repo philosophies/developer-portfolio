@@ -13,7 +13,13 @@ createServer(async (req, res) => {
   const path = requestUrl.pathname;
   if (path === '/__qa/desktop' || path === '/__qa/phone') {
     const target =
-      { portfolio: '/', reporting: '/demos/reporting/', 'smart-brain': '/demos/smart-brain/' }[
+      {
+        portfolio: '/',
+        software: '/software-engineering/',
+        data: '/data-reporting/',
+        reporting: '/demos/reporting/',
+        'smart-brain': '/demos/smart-brain/',
+      }[
         requestUrl.searchParams.get('target') ?? 'portfolio'
       ] ?? '/';
     const desktop = path.endsWith('desktop'),
@@ -29,11 +35,14 @@ createServer(async (req, res) => {
   if (
     !item &&
     !path.includes('%') &&
-    (path.startsWith('/projects/') || path.startsWith('/demos/'))
+    (/^\/(?:projects|demos|downloads|walkthrough)\//.test(path) ||
+      path === '/software-engineering/' ||
+      path === '/data-reporting/')
   ) {
     const asset = path.endsWith('/') ? path + 'index.html' : path;
     const type = {
       html: 'text/html',
+      pdf: 'application/pdf',
       js: 'text/javascript',
       css: 'text/css',
       json: 'application/json',

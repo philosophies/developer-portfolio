@@ -15,3 +15,17 @@ assert.equal(
   4,
   'Every project needs project/source links',
 );
+
+// Keep each recruiter path reachable, with the matching PDF and the other role one click away.
+const roles = [
+  ['/software-engineering/', '/downloads/Cody-Jones-Developer-Resume.pdf'],
+  ['/data-reporting/', '/downloads/Cody-Jones-Reporting-Resume.pdf'],
+];
+for (const [route, resume] of roles) {
+  assert.ok(html.includes(`href="${route}"`), `Homepage must link to ${route}`);
+  const roleHtml = await readFile(new URL(`./public${route}index.html`, import.meta.url), 'utf8');
+  assert.ok(roleHtml.includes(`href="${resume}"`), `${route} must link to its résumé`);
+  const pdf = await readFile(new URL(`./public${resume}`, import.meta.url));
+  assert.equal(pdf.subarray(0, 5).toString(), '%PDF-', `${resume} must be a PDF`);
+}
+console.log('Verified both role pages and their matching résumé PDFs');

@@ -786,3 +786,51 @@ footer span:first-child {
 .contact a {
   text-underline-offset: 4px;
 }
+
+.proof h2 {
+  color: var(--amber);
+  font-size: clamp(42px, 6vw, 68px);
+  font-variant-numeric: tabular-nums;
+}
+
+.proof h2 span {
+  display: block;
+  color: var(--ink);
+  font-size: clamp(22px, 3vw, 33px);
+}
+
+.proof > p {
+  font-size: 14px;
+  margin-top: 16px;
+}
+
+.proof-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 18px;
+  margin: 18px 0 8px;
+  font-size: 13px;
+}
+
+.focus-section {
+  margin-bottom: 55px;
+}
+
+.focus-card h3 {
+  margin: 0 0 12px;
+}
+
+.focus-card h3 a {
+  font: inherit;
+}
+
+.focus-card > a {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+@media (max-width: 760px) {
+  .focus-section {
+    margin-bottom: 40px;
+  }
+}

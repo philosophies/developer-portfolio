@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta
+      name="description"
+      content="Explore Cody Jones's .NET reporting API, React workbench, transaction and audit design, plus his software engineering résumé."
+    />
+    <meta name="color-scheme" content="dark" />
+    <title>Software Engineering | Cody Jones</title>
+    <link rel="stylesheet" href="/theme.css" />
+    <link rel="stylesheet" href="/project.css" />
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <main id="main" class="case-study">
+      <div class="masthead">
+        <a href="/">← Cody Jones / Portfolio</a><span>SOFTWARE ENGINEERING</span>
+      </div>
+      <p class="eyebrow case-label">BACKEND / DATABASES / INTERNAL TOOLS</p>
+      <h1>Software Engineering</h1>
+      <p class="intro">
+        I build database-backed applications and internal tools with C#, SQL, and React. My IT
+        background informs how I handle permissions, failed writes, and the work of maintaining a
+        system after it ships.
+      </p>
+      <div class="actions">
+        <a class="button" href="/downloads/Cody-Jones-Developer-Resume.pdf"
+          >Software engineering résumé (PDF)</a
+        >
+        <a href="/data-reporting/">Data &amp; Reporting →</a>
+      </div>
+
+      <h2>Reporting Workbench &amp; API</h2>
+      <p>
+        The workbench helps an operator submit a record, an independent reviewer approve it, and
+        both see what changed. An ASP.NET Core API and PostgreSQL enforce tenant boundaries and
+        write corrections and audit entries in a single transaction. The public demo is a browser
+        simulation using synthetic data; the actual API runs locally.
+      </p>
+      <div class="actions">
+        <a href="/demos/reporting/">Try the Reporting Workbench ↗</a>
+        <a href="/projects/reporting-api/">Read the API case study →</a>
+      </div>
+
+      <div class="case-grid">
+        <section>
+          <h2>Test the failure paths</h2>
+          <p>
+            Twenty-eight integration cases cover permissions, stale versions, and audit rollback.
+            The audit failure test checks that a failed history write does not leave a correction
+            committed on its own.
+          </p>
+          <a href="https://github.com/philosophies/developer-portfolio/tree/main/backend.tests"
+            >Read the integration tests ↗</a
+          >
+        </section>
+        <section>
+          <h2>Modernize an existing app</h2>
+          <p>
+            A React and Vite prototype separates the detection adapter from the interface and
+            exercises it with synthetic fixtures. The original app remains unchanged.
+          </p>
+          <a href="/projects/smart-brain/">Read the migration notes →</a>
+        </section>
+      </div>
+      <footer>
+        <a href="/">Return to portfolio</a><a href="mailto:jones.cody@live.com">Email Cody</a>
+      </footer>
+    </main>
+  </body>
+</html>

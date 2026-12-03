@@ -5,10 +5,10 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta
       name="description"
-      content="Cody Jones — SQL, backend development and practical internal tools. Explore source code, synthetic-data demos and a transparent development roadmap."
+      content="Cody Jones builds database-backed software and reporting tools. Explore the .NET reporting workbench, measured SQL Server results, and role-specific résumés."
     />
     <meta name="color-scheme" content="dark" />
-    <title>Cody Jones — Software Development</title>
+    <title>Cody Jones | Software Engineering, SQL &amp; Reporting</title>
     <link rel="stylesheet" href="style.css" />
   </head>
   <body>
@@ -21,7 +21,8 @@
       <div class="rail-cap" aria-hidden="true"></div>
       <p class="nav-label">PORTFOLIO DIRECTORY</p>
       <nav aria-label="Main navigation">
-        <a href="#work"><span>01</span> Selected work</a
+        <a href="#focus"><span>00</span> Role guides &amp; résumés</a
+        ><a href="#work"><span>01</span> Selected work</a
         ><a href="#approach"><span>02</span> Engineering approach</a
         ><a href="#background"><span>03</span> Background</a
         ><a href="https://github.com/philosophies"><span>↗</span> GitHub profile</a>
@@ -46,28 +47,47 @@
             understandable, and a little less work to maintain.
           </p>
           <div class="actions">
-            <a class="button" href="/demos/reporting/">Open the workbench <span>↗</span></a
+            <a class="button" href="/demos/reporting/">Try the Reporting Workbench <span aria-hidden="true">↗</span></a
             ><a href="https://github.com/philosophies">View GitHub ↗</a>
           </div>
           <p class="quiet">
             Interested in remote U.S. SQL, .NET application, internal tools and backend roles.
           </p>
         </div>
-        <aside class="diagram" aria-label="Illustrative reporting system architecture">
+        <aside class="diagram proof" aria-labelledby="sql-proof">
           <div class="diagram-title">
-            <span class="dot"></span> REPORTING SYSTEM <span>SCHEMATIC / 01</span>
+            <span class="dot" aria-hidden="true"></span> SQL SERVER LAB <span>MEASURED / 01</span>
           </div>
-          <div class="node">
-            Synthetic records <small>explicit source · repeatable inputs</small>
+          <h2 id="sql-proof">1,860 → 4 <span>logical reads</span></h2>
+          <p>
+            The same aggregation returned the same result after indexing a 100,000-row synthetic
+            fixture. This is one local run, not a production benchmark.
+          </p>
+          <div class="proof-links">
+            <a href="/projects/sql-server/">Read the case study</a>
+            <a href="https://github.com/philosophies/developer-portfolio/tree/main/sql-server/evidence"
+              >See execution plans and I/O ↗</a
+            >
           </div>
-          <div class="connector">↓</div>
-          <div class="node accent">
-            Validate & aggregate <small>SQL constraints · parameterized queries</small>
-          </div>
-          <div class="connector">↓</div>
-          <div class="node">Reporting API <small>bounded responses · tested behavior</small></div>
-          <p>A small system, with decisions you can inspect.</p>
         </aside>
+      </section>
+      <section id="focus" class="work-section focus-section" aria-labelledby="focus-title">
+        <div class="section-head">
+          <div>
+            <p class="eyebrow">00 / ROLE GUIDES &amp; RÉSUMÉS</p>
+            <h2 id="focus-title">Find the work that fits your role.</h2>
+          </div>
+        </div>
+        <article class="project focus-card">
+          <h3><a href="/software-engineering/">Software Engineering →</a></h3>
+          <p>.NET APIs, transaction safety, integration tests, and a React workbench.</p>
+          <a href="/downloads/Cody-Jones-Developer-Resume.pdf">Software engineering résumé (PDF)</a>
+        </article>
+        <article class="project focus-card">
+          <h3><a href="/data-reporting/">Data &amp; Reporting →</a></h3>
+          <p>SQL optimization, report validation, and Microsoft 365 access reviews.</p>
+          <a href="/downloads/Cody-Jones-Reporting-Resume.pdf">Data and reporting résumé (PDF)</a>
+        </article>
       </section>
       <section id="work" class="work-section">
         <div class="section-head">

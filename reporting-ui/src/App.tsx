@@ -53,6 +53,7 @@ export default function App() {
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState('');
   const [message, setMessage] = useState('');
+  const [sampleImported, setSampleImported] = useState(false);
   const selectionGeneration = useRef(0);
   const [historyLoading, setHistoryLoading] = useState(false);
   const inspectorHeading = useRef<HTMLHeadingElement>(null);
@@ -246,6 +247,7 @@ export default function App() {
     setEditing(false);
     try {
       (client as FixtureClient).reset();
+      setSampleImported(false);
       await refresh();
       setMessage('Sample restored. Nothing was saved outside this tab.');
     } catch (issue) {
@@ -270,13 +272,13 @@ export default function App() {
           <h1>Reporting workbench.</h1>
           <p>Good records. Clear decisions. A history you can follow.</p>
         </div>
-        <span className="mode">{simulation ? 'SAMPLE MODE' : 'LOCAL API CLIENT'}</span>
+        <span className="mode">{simulation ? 'BROWSER SIMULATION' : 'LOCAL API CLIENT'}</span>
       </div>
       <aside className="notice">
         <strong>{simulation ? 'Try the whole workflow.' : 'Connected to your own service.'}</strong>
         <p>
           {simulation
-            ? 'Use the fictional operator and reviewer to create, approve and correct records. This runs on synthetic data in your browser; no backend or identity provider is connected.'
+            ? 'Use only fictional records and personas. No uploads, credentials, or backend connection. Changes stay in this tab’s memory and disappear on reload or reset.'
             : 'This client uses the local /api service through the development proxy. Tokens stay in memory, and the server checks every permission.'}
         </p>
       </aside>
@@ -342,6 +344,53 @@ export default function App() {
           </small>
         </div>
       </section>
+      {simulation && (
+        <section className="sample-story" aria-labelledby="sample-story-title">
+          <div>
+            <p className="eyebrow">GUIDED SAMPLE</p>
+            <h2 id="sample-story-title">Trace an exception into the report.</h2>
+            <p>
+              A fictional source note lists 45.00 for <strong>import-002</strong>. The imported
+              batch lists 40.00 and flags the mismatch as an exception.
+            </p>
+            <button
+              type="button"
+              disabled={busy || persona !== 'operator' || sampleImported}
+              onClick={() => {
+                if (client instanceof FixtureClient)
+                  void mutate(async () => {
+                    const exception = await client.importSampleBatch();
+                    setSampleImported(true);
+                    return exception;
+                  }, 'Imported two draft records. The flagged exception is open in the inspector.');
+              }}
+            >
+              {sampleImported ? 'Sample batch imported' : 'Import sample batch'}
+            </button>
+            {persona !== 'operator' && !sampleImported && (
+              <p className="muted">Switch to Operator to import the batch.</p>
+            )}
+          </div>
+          <ol>
+            <li>
+              <strong>Import.</strong> Load two built-in records. Open the exception if it is not
+              already selected.
+            </li>
+            <li>
+              <strong>Correct.</strong> Choose Correct record, set Amount to 45.00 and Business
+              status to Valid, add a reason, save, then submit for review.
+            </li>
+            <li>
+              <strong>Approve.</strong> Switch to Independent reviewer, reopen{' '}
+              <strong>import-002</strong>, enter a review reason and approve.
+            </li>
+            <li>
+              <strong>Verify.</strong> That record adds 45.00 to Approved amount. Open Audit history
+              to compare the recorded values before and after the correction.
+            </li>
+          </ol>
+        </section>
+      )}
       {!selected && !creating && !editing && (
         <Feedback error={error} message={message} busy={busy} />
       )}
@@ -414,7 +463,7 @@ export default function App() {
               <p>Open a record from the queue, or start with a new draft.</p>
               <p className="muted">
                 {simulation
-                  ? 'A good first move: open sample-002, then switch to the independent reviewer.'
+                  ? 'Start with Import sample batch above, or explore the existing records.'
                   : 'The source README explains local token setup and the API workflow.'}
               </p>
             </div>

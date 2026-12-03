@@ -36,6 +36,22 @@ const seeds = (): Entry[] => [
     version: 3,
   },
 ];
+const importBatch: readonly (Omit<Input, 'status'> & { sourceAmount: number })[] = [
+  {
+    externalId: 'import-001',
+    department: 'Operations',
+    occurredOn: '2026-01-15',
+    amount: 75,
+    sourceAmount: 75,
+  },
+  {
+    externalId: 'import-002',
+    department: 'Operations',
+    occurredOn: '2026-01-15',
+    amount: 40,
+    sourceAmount: 45,
+  },
+];
 export function fixtureStore(): Store {
   return { records: seeds(), events: [], nextId: 4 };
 }
@@ -65,10 +81,28 @@ export class FixtureClient implements Client {
       nextAfterId: rows.length > 20 ? rows[19].id : null,
     };
   }
-  async create(input: Input) {
+  async importSampleBatch() {
+    if (this.actor.role !== 'operator')
+      throw new Problem(403, 'Switch to the demo operator to import this batch.');
+    const draftInputs = importBatch.map(({ sourceAmount, ...row }): Input => ({
+      ...row,
+      status: row.amount === sourceAmount ? 'valid' : 'exception',
+    }));
+    // Validate the entire fixed batch before applying any local changes.
+    for (const row of draftInputs) this.checkNewInput(row);
+    const imported = draftInputs.map((row) => this.addDraft(row, 'import'));
+    return imported.find((row) => row.status === 'exception')!;
+  }
+  checkNewInput(input: Input) {
     validate(input);
     if (this.store.records.some((r) => r.externalId === input.externalId.trim()))
       throw new Problem(409, 'External ID already exists.');
+  }
+  async create(input: Input) {
+    this.checkNewInput(input);
+    return this.addDraft(input, 'create');
+  }
+  addDraft(input: Input, action: 'create' | 'import') {
     const r: Entry = {
       ...input,
       externalId: input.externalId.trim(),
@@ -79,7 +113,7 @@ export class FixtureClient implements Client {
       version: 1,
     };
     this.store.records.push(r);
-    this.append('create', null, null, r);
+    this.append(action, null, null, r);
     return structuredClone(r);
   }
   change(

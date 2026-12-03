@@ -114,6 +114,7 @@ export function RecordQueue({
                 <td className="numeric">{formatAmount(row.amount)}</td>
                 <td>
                   <span className={'badge ' + row.workflowState}>{row.workflowState}</span>
+                  {row.status === 'exception' && <small className="flag">Exception</small>}
                 </td>
               </tr>
             ))}
@@ -336,6 +337,12 @@ export function RecordDetail({
           <dd>
             <span className={'badge ' + entry.workflowState}>{entry.workflowState}</span>
             <small>Version {entry.version}</small>
+          </dd>
+        </div>
+        <div>
+          <dt>Business status</dt>
+          <dd className={entry.status === 'exception' ? 'flag' : undefined}>
+            {entry.status === 'exception' ? 'Exception' : 'Valid'}
           </dd>
         </div>
         <div>
